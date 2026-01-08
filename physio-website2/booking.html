@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Physiotherapy Session</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ========== FULL PAGE BACKGROUND ========== */
+body{
+    margin:0;
+    height:100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, rgba(255,255,255,0.6), transparent 60%),
+        linear-gradient(135deg,#5fa9ff,#7fd1c7,#ffe2b8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* floating medical glow */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      url("https://www.transparenttextures.com/patterns/cubes.png");
+    opacity:0.15;
+}
+
+/* ========== GLASS CARD ========== */
+.booking-box{
+    position:relative;
+    width:430px;
+    border-radius:22px;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.25),
+        inset 0 0 0 1px rgba(255,255,255,0.4);
+    overflow:hidden;
+    z-index:1;
+}
+
+/* ========== HEADER ========== */
+.booking-header{
+    padding:28px 20px 24px;
+    text-align:center;
+    background:linear-gradient(
+        135deg,
+        rgba(255,255,255,0.9),
+        rgba(240,248,255,0.7)
+    );
+}
+.booking-header img{
+    height:52px;
+    margin-bottom:10px;
+}
+.booking-header h3{
+    margin:8px 0 4px;
+    font-size:22px;
+    color:#14325c;
+}
+.booking-header p{
+    margin:0;
+    font-size:14px;
+    color:#4b6b88;
+}
+
+/* ========== STEPS ========== */
+.steps{
+    display:flex;
+    justify-content:center;
+    gap:46px;
+    margin:22px 0 10px;
+}
+.step{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#cfd9e6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:600;
+    color:#555;
+}
+.step.active{
+    background:linear-gradient(135deg,#2a7bff,#00c6ff);
+    color:white;
+    box-shadow:0 0 18px rgba(0,150,255,0.7);
+}
+
+/* ========== FORM ========== */
+.form{
+    padding:24px;
+}
+.form input,
+.form select{
+    width:100%;
+    padding:15px 16px;
+    margin-bottom:16px;
+    border-radius:14px;
+    border:1px solid rgba(0,0,0,0.15);
+    background:rgba(255,255,255,0.85);
+    font-size:14px;
+}
+.form input:focus,
+.form select:focus{
+    outline:none;
+    border-color:#2a7bff;
+    box-shadow:0 0 0 4px rgba(42,123,255,0.25);
+}
+
+/* ========== BUTTON ========== */
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:16px;
+    font-size:17px;
+    font-weight:600;
+    color:white;
+    cursor:pointer;
+    background:linear-gradient(135deg,#ff8a00,#ff4d00);
+    box-shadow:
+        0 12px 25px rgba(255,110,0,0.55),
+        inset 0 0 0 1px rgba(255,255,255,0.3);
+}
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 18px 35px rgba(255,110,0,0.7);
+}
+
+/* ========== HIDE ========== */
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="booking-box">
+
+    <!-- HEADER -->
+    <div class="booking-header">
+        <img src="images/logo.png" alt="PhysioCare">
+        <h3>Book Physiotherapy at Home</h3>
+        <p>Please enter your details</p>
+    </div>
+
+    <!-- STEPS -->
+    <div class="steps">
+        <div class="step active" id="step1-indicator">1</div>
+        <div class="step" id="step2-indicator">2</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="form" id="step1">
+        <input type="text" placeholder="Full Name" required>
+        <input type="tel" placeholder="Mobile Number" required>
+        <input type="text" placeholder="City" required>
+
+        <select required>
+            <option value="">Service Needed</option>
+            <option>Back / Neck Pain</option>
+            <option>Post Surgery Rehab</option>
+            <option>Sports Injury</option>
+            <option>Neuro Physiotherapy</option>
+            <option>Elderly Care</option>
+        </select>
+
+        <button class="btn" onclick="goStep2()">Next</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form hidden" id="step2">
+        <input type="date" required>
+        <input type="time" required>
+        <button class="btn">Confirm Booking</button>
+    </div>
+
+</div>
+
+<script>
+function goStep2(){
+    step1.classList.add("hidden");
+    step2.classList.remove("hidden");
+    step1-indicator?.classList?.remove("active");
+    document.getElementById("step1-indicator").classList.remove("active");
+    document.getElementById("step2-indicator").classList.add("active");
+}
+</script>
+
+</body>
+</html>
